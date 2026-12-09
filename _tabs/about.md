@@ -36,3 +36,4 @@ SI 프로젝트로 시작했고, 지금은 운영 중인 커머스 플랫폼에�
 ## 연락처
 
 - GitHub: [itlab0816](https://github.com/itlab0816)
+- TIL: [itlab0816/til](https://github.com/itlab0816/til) — 그날 배운 것을 짧게 남기는 저장소입니다. 정리된 글은 이 블로그에 씁니다.
