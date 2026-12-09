@@ -1,6 +1,20 @@
 # itlab0816.github.io
 
-[Chirpy](https://github.com/cotes2020/jekyll-theme-chirpy) 테마 기반 기술 블로그 → <https://itlab0816.github.io>
+Java 백엔드 개발 블로그입니다. → <https://itlab0816.github.io>
+
+운영 중인 시스템을 멈추지 않고 바꾸는 일을 주로 해 왔고, 그 과정에서 배운 것을 정리합니다.
+
+- **다루는 주제**: 데이터 정합성(멱등성·재시도·대사), 이벤트 기반 설계, 외부 연동, AI 에이전트를 쓰는 개발 흐름
+- **기술**: Java, Spring, MySQL, Kafka
+- **바로가기**: [About](https://itlab0816.github.io/about/) · [Portfolio](https://itlab0816.github.io/portfolio/) · [TIL 저장소](https://github.com/itlab0816/til)
+
+짧은 메모는 [TIL](https://github.com/itlab0816/til)에, 정리된 글은 이 블로그에 씁니다.
+
+---
+
+## 운영 메모
+
+[Chirpy](https://github.com/cotes2020/jekyll-theme-chirpy) 테마 기반입니다. 아래는 이 저장소를 관리할 때 보는 내용입니다.
 
 ## 구조
 
@@ -10,7 +24,10 @@
 | `_posts/` | 공개 글 `YYYY-MM-DD-slug.md` |
 | `_drafts/post-template.md` | 새 글 템플릿 (빌드되지 않음) |
 | `_tabs/` | 사이드바 메뉴 (Categories, Tags, Archives, Portfolio, About) |
-| `_includes/metadata-hook.html` | `<head>` 삽입 (폰트, 애드센스) — 테마 업데이트에도 유지 |
+| `_includes/metadata-hook.html` | `<head>` 삽입 (폰트, 애드센스, 조회수 표시) — 테마 업데이트에도 유지 |
+| `tools/fetch_pageviews.py` | 배포 때 GA4에서 글별 누적 조회수를 받아 `assets/data/pageviews.json` 생성 (빌드되지 않음) |
+| `assets/img/avatar/` | 사이드바 아바타 (SVG, PNG) |
+| `assets/img/favicons/` | 파비콘 `>_` 마크 (SVG 원본과 크기별 PNG, ICO) |
 | `assets/css/jekyll-theme-chirpy.scss` | 커스텀 스타일 |
 | `_data/contact.yml` | 사이드바 하단 연락처 아이콘 |
 | `ads.txt` | 애드센스 판매자 인증 |
@@ -19,7 +36,7 @@
 
 | 워크플로 | 동작 |
 | --- | --- |
-| **Build and Deploy** | `main` push 시 빌드·링크검사·배포. 매일 00:05 KST 재빌드로 예약 글 자동 공개 |
+| **Build and Deploy** | `main` push 시 빌드·링크검사·배포. 매일 00:05 KST 재빌드로 예약 글 자동 공개와 조회수 갱신 |
 | **New Post** | Actions → New Post → Run workflow. 제목·슬러그·카테고리·태그 입력 → 글 파일 생성 + 배포 |
 | Dependabot | 테마 Gem / Actions 버전 업데이트 PR (월 1회) |
 
@@ -36,3 +53,9 @@
 
 [giscus](https://giscus.app) — 저장소 Discussions(Announcements)에 저장됩니다.
 최초 1회 <https://github.com/apps/giscus> 에서 이 저장소에 앱 설치가 필요합니다.
+
+## 조회수
+
+- GA4 누적 조회수를 글 상단 "읽는 시간" 옆에 표시합니다. 하루 1회(배포 때) 갱신됩니다.
+- 필요한 저장소 Secrets: `GA_SA_KEY`(읽기 전용 서비스 계정 키 JSON), `GA_PROPERTY_ID`
+- 조회에 실패하면 파일을 쓰지 않고 표시도 하지 않습니다. 0으로 보여 주지 않습니다. 배포는 그대로 진행됩니다.
