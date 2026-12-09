@@ -54,6 +54,18 @@ Java 백엔드 개발 블로그입니다. → <https://itlab0816.github.io>
 [giscus](https://giscus.app) — 저장소 Discussions(Announcements)에 저장됩니다.
 최초 1회 <https://github.com/apps/giscus> 에서 이 저장소에 앱 설치가 필요합니다.
 
+## 발행 대기열
+
+글과 TIL은 바로 커밋하지 않고 대기열에 넣어 두면, 이 Mac이 매일 21시에 공개 저장소로 커밋·push합니다. 공개 기록에 업무 시간 커밋이 남지 않게 하려는 것입니다.
+
+- 대기열: `~/dev/workspace/publish-queue/`
+  - `blog/<slug>.md` → `_posts/<발행일>-<slug>.md`. front matter의 `date`는 발행 시각으로 바뀝니다.
+  - `blog/assets/...` → `assets/...` (글에 쓰는 이미지)
+  - `til/<분야>/<이름>.md` → TIL 저장소 같은 경로
+- 평일 08~19시에는 실행되어도 아무것도 하지 않습니다. Mac이 꺼져 있다 낮에 켜지면 다음 밤까지 기다립니다.
+- 이미 있는 글은 덮어쓰지 않고 대기열에 남깁니다. push가 실패하면 다음 실행에서 다시 push합니다.
+- 스크립트 `tools/publish_queue.py`, 시험 `tools/test_publish_queue.py`, 실행 기록 `~/Library/Logs/publish-queue.log`, 등록 `~/Library/LaunchAgents/com.minlolee.publish-queue.plist`
+
 ## 조회수
 
 - GA4 누적 조회수를 글 상단 "읽는 시간" 옆에 표시합니다. 하루 1회(배포 때) 갱신됩니다.
