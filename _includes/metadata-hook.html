@@ -3,6 +3,43 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 
 <!--
+  글 조회수 (GA4 누적, 하루 1회 배포 때 갱신)
+  - assets/data/pageviews.json 은 배포 워크플로가 GA 에서 받아 만든다 (tools/fetch_pageviews.py)
+  - 파일이 없거나 이 글의 값이 없으면 아무것도 표시하지 않는다. 모르는 값을 0 으로 보이지 않기 위해서다.
+-->
+<style>
+  .post-meta .pageviews { display: inline-flex; align-items: center; gap: .25rem; margin-left: .75rem; }
+  .post-meta .pageviews svg { width: 1em; height: 1em; }
+</style>
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    var readtime = document.querySelector('.post-meta .readtime');
+    if (!readtime || !window.fetch) return;
+
+    var path = decodeURI(location.pathname);
+    if (!path.endsWith('/') && path.split('/').pop().indexOf('.') === -1) path += '/';
+
+    fetch('{{ "/assets/data/pageviews.json" | relative_url }}', { cache: 'no-cache' })
+      .then(function (res) { return res.ok ? res.json() : null; })
+      .then(function (data) {
+        var views = data && data[path];
+        if (typeof views !== 'number') return;
+
+        var span = document.createElement('span');
+        span.className = 'pageviews';
+        span.title = 'Google Analytics 누적 조회수 (하루 1회 갱신)';
+        span.innerHTML =
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" ' +
+          'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+          '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>' +
+          '<em>' + views.toLocaleString('ko-KR') + '</em>회';
+        readtime.insertAdjacentElement('afterend', span);
+      })
+      .catch(function () {});
+  });
+</script>
+
+<!--
   Google AdSense
   애드센스 승인 후 아래 주석을 풀고 ca-pub-XXXXXXXXXXXXXXXX 를 본인 게시자 ID로 바꾸세요.
   이 파일은 Chirpy 테마의 <head> 훅이라 테마를 업데이트해도 덮어쓰이지 않습니다.

@@ -30,3 +30,9 @@ assets/js/dist
 *~
 .DS_Store
 Thumbs.db
+
+# 배포 때 GA 에서 받아 만드는 조회수 파일 (커밋하지 않음)
+assets/data/pageviews.json
+
+# Python cache
+__pycache__/

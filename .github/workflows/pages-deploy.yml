@@ -49,6 +49,18 @@ jobs:
           ruby-version: 3.4
           bundler-cache: true
 
+      # GA4 누적 조회수 → assets/data/pageviews.json (커밋하지 않고 이번 빌드에만 포함)
+      # 실패해도 배포는 계속한다. 파일이 없으면 화면에 조회수를 표시하지 않는다.
+      - name: Fetch page views
+        continue-on-error: true
+        env:
+          GA_SA_KEY: ${{ secrets.GA_SA_KEY }}
+          GA_PROPERTY_ID: ${{ secrets.GA_PROPERTY_ID }}
+        run: |
+          python3 -m venv "$RUNNER_TEMP/ga"
+          "$RUNNER_TEMP/ga/bin/pip" install --quiet google-analytics-data
+          "$RUNNER_TEMP/ga/bin/python" tools/fetch_pageviews.py
+
       - name: Build site
         run: bundle exec jekyll b -d "_site${{ steps.pages.outputs.base_path }}"
         env:
