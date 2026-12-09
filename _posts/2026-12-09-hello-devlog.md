@@ -1,6 +1,6 @@
 ---
 title: "개발 블로그를 시작합니다"
-date: 2026-12-09 21:00:00 +0900
+date: 2026-12-09 09:00:00 +0900
 categories: [Blog, Notice]
 tags: [jekyll, chirpy, github-pages]
 ---
