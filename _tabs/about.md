@@ -1,8 +1,22 @@
 ---
 # the default layout is 'page'
 icon: fas fa-info-circle
-order: 4
+order: 5
 ---
 
-> Add Markdown syntax content to file `_tabs/about.md`{: .filepath } and it will show up on this page.
-{: .prompt-tip }
+## 소개
+
+백엔드 개발자 **itlab0816** 입니다.
+
+## 기술 스택
+
+| 분야 | 기술 |
+| --- | --- |
+| Language | |
+| Framework | |
+| Database | |
+| Infra / DevOps | |
+
+## 연락처
+
+- GitHub: [itlab0816](https://github.com/itlab0816)

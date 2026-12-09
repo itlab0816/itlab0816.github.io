@@ -12,6 +12,10 @@ on:
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
 
+  # 매일 00:05 KST 재빌드 → 미래 날짜로 예약해 둔 글이 자동 공개됨
+  schedule:
+    - cron: "5 15 * * *"
+
 permissions:
   contents: read
   pages: write

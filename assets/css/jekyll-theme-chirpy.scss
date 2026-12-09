@@ -1,0 +1,36 @@
+---
+---
+
+@use 'abstracts/variables' with (
+  $theme: '{{ site.theme_mode }}'
+);
+
+/* prettier-ignore */
+@use 'main
+{%- if jekyll.environment == 'production' -%}
+  .bundle
+{%- endif -%}
+';
+
+/* append your custom style below */
+
+/* 한글 가독성: Pretendard 폰트(링크는 _includes/metadata-hook.html) + 단어 단위 줄바꿈 */
+html body,
+h1, h2, h3, h4, h5, h6,
+#sidebar,
+#topbar {
+  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont,
+    'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+}
+
+.content,
+.post-preview,
+#panel-wrapper {
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+.content p,
+.content li {
+  line-height: 1.8;
+}

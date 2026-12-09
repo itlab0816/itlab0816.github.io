@@ -1,0 +1,13 @@
+version: 2
+updates:
+  # Chirpy 테마·html-proofer 등 Gem 업데이트
+  - package-ecosystem: bundler
+    directory: "/"
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 3
+  # 배포 워크플로의 actions 버전 업데이트
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: monthly

@@ -1,0 +1,86 @@
+name: "New Post"
+
+# Actions 탭 → New Post → Run workflow 에서 제목/슬러그만 입력하면
+# _posts/에 Front Matter가 채워진 글 파일을 만들고 배포까지 실행합니다.
+on:
+  workflow_dispatch:
+    inputs:
+      title:
+        description: "글 제목 (예: Spring Boot 트랜잭션 정리)"
+        required: true
+      slug:
+        description: "URL용 영문 슬러그 (예: spring-transaction)"
+        required: true
+      categories:
+        description: "카테고리, 쉼표로 구분 (상위, 하위) 예: Backend, Spring"
+        required: true
+        default: "Blog, Notice"
+      tags:
+        description: "태그, 쉼표로 구분 (소문자 권장) 예: spring, jpa"
+        required: false
+        default: ""
+      publish_at:
+        description: "예약 공개 시각 (KST, 예: 2026-12-31 09:00). 비우면 지금"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  create:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Create post file
+        env:
+          TITLE: ${{ inputs.title }}
+          SLUG: ${{ inputs.slug }}
+          CATEGORIES: ${{ inputs.categories }}
+          TAGS: ${{ inputs.tags }}
+          PUBLISH_AT: ${{ inputs.publish_at }}
+          TZ: Asia/Seoul
+        run: |
+          set -euo pipefail
+          slug=$(printf '%s' "$SLUG" | tr '[:upper:]' '[:lower:]' | sed -E 's/[^a-z0-9]+/-/g; s/^-+|-+$//g')
+          [ -n "$slug" ] || { echo "::error::slug에는 영문/숫자가 있어야 합니다"; exit 1; }
+
+          if [ -n "$PUBLISH_AT" ]; then
+            ts=$(date -d "$PUBLISH_AT" '+%Y-%m-%d %H:%M:%S %z')
+          else
+            ts=$(date '+%Y-%m-%d %H:%M:%S %z')
+          fi
+          day=${ts%% *}
+          file="_posts/${day}-${slug}.md"
+          [ ! -e "$file" ] || { echo "::error::$file 이 이미 있습니다"; exit 1; }
+
+          TS="$ts" FILE="$file" python3 - <<'PY'
+          import os
+          esc = lambda v: v.replace("\\", "\\\\").replace('"', '\\"')
+          clean = lambda v: ", ".join(x.strip() for x in v.split(",") if x.strip())
+          t = open("_drafts/post-template.md", encoding="utf-8").read()
+          t = (t.replace("__TITLE__", esc(os.environ["TITLE"].strip()))
+                .replace("__DATE__", os.environ["TS"])
+                .replace("__CATEGORIES__", clean(os.environ["CATEGORIES"]))
+                .replace("__TAGS__", clean(os.environ["TAGS"])))
+          open(os.environ["FILE"], "w", encoding="utf-8").write(t)
+          PY
+
+          echo "FILE=$file" >> "$GITHUB_ENV"
+          echo "### 생성됨: \`$file\` (공개 시각 $ts)" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$FILE"
+          git commit -m "Add post: $FILE"
+          git push
+
+      # GITHUB_TOKEN으로 한 push는 다른 워크플로를 깨우지 않으므로 배포를 직접 호출
+      - name: Trigger deploy
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pages-deploy.yml --ref main
