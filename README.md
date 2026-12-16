@@ -1,12 +1,12 @@
 # itlab0816.github.io
 
-Java 백엔드 개발 블로그입니다. → <https://itlab0816.github.io>
+Java 백엔드 개발 블로그입니다. → <https://dev.dduming.com>
 
 운영 중인 시스템을 멈추지 않고 바꾸는 일을 주로 해 왔고, 그 과정에서 배운 것을 정리합니다.
 
 - **다루는 주제**: 데이터 정합성(멱등성·재시도·대사), 이벤트 기반 설계, 외부 연동, AI 에이전트를 쓰는 개발 흐름
 - **기술**: Java, Spring, MySQL, Kafka
-- **바로가기**: [About](https://itlab0816.github.io/about/) · [Portfolio](https://itlab0816.github.io/portfolio/) · [TIL 저장소](https://github.com/itlab0816/til)
+- **바로가기**: [About](https://dev.dduming.com/about/) · [Portfolio](https://dev.dduming.com/portfolio/) · [TIL 저장소](https://github.com/itlab0816/til)
 
 짧은 메모는 [TIL](https://github.com/itlab0816/til)에, 정리된 글은 이 블로그에 씁니다.
 
