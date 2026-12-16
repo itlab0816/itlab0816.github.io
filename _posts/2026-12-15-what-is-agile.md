@@ -89,7 +89,7 @@ tags: [agile, scrum, kanban, daily-scrum, retrospective]
 
 ## 그래서 우리 팀은?
 
-우리 팀은 매일 아침 데일리 스크럼을 하지만 스프린트와 회고는 없습니다. 위의 기준으로 보면 스크럼보다 **칸반에 더 가깝습니다.** 데일리 스크럼만 하면서 보고 배운 것은 [TIL에 짧게 정리](https://github.com/itlab0816/til/blob/main/process/daily-scrum-without-sprint.md)해 두었습니다. 운영 업무를 맡은 팀에서 왜 이런 모습이 되는지는 다음 글에서 따로 다루겠습니다.
+우리 팀은 매일 아침 데일리 스크럼을 하지만 스프린트와 회고는 없습니다. 위의 기준으로 보면 스크럼보다 **칸반에 더 가깝습니다.** 데일리 스크럼만 하면서 보고 배운 것은 [TIL에 짧게 정리](https://github.com/itlab0816/til/blob/main/process/daily-scrum-without-sprint.md)해 두었습니다. 운영 업무를 맡은 팀에서 왜 이런 모습이 되는지는 [다음 글](/posts/ops-team-kanban/)에서 따로 다뤘습니다.
 
 ## 정리
 
