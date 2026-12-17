@@ -36,6 +36,9 @@ tags: [agile, scrum, kanban, daily-scrum, retrospective]
 
 단계마다 고객이 직접 타 보고 의견을 줍니다. 그 의견이 다음 단계를 바꿉니다.
 
+![부품부터 만드는 방법과 매번 탈 수 있는 것을 만드는 방법 비교](/assets/img/posts/what-is-agile/build-order-light.svg){: .light w="1200" h="740" }
+![부품부터 만드는 방법과 매번 탈 수 있는 것을 만드는 방법 비교](/assets/img/posts/what-is-agile/build-order-dark.svg){: .dark w="1200" h="740" }
+
 방법 1이 예전 소프트웨어 개발 방식입니다. 요구사항을 다 정하고, 설계하고, 만들고, 마지막에 테스트합니다. **워터폴(폭포수)**이라고 부릅니다. 물이 위에서 아래로만 흐르듯 앞 단계로 돌아가기 어렵습니다.
 
 방법 2가 애자일입니다. **작게라도 쓸 수 있는 것을 만들고, 써 보게 하고, 방향을 고칩니다.** 핵심은 "조금씩 만든다"가 아니라 **"매번 쓸 수 있는 것을 내놓는다"**입니다. 바퀴만 2주마다 하나씩 만드는 것은 애자일이 아닙니다.
@@ -57,12 +60,8 @@ tags: [agile, scrum, kanban, daily-scrum, retrospective]
 
 애자일은 생각이라서, 실제로 하려면 구체적인 방법이 필요합니다. 대표적인 것이 셋입니다.
 
-```
-애자일 (생각)
-├── 스크럼 (일정한 주기로 돌리는 틀)
-├── 칸반 (일의 흐름을 보며 돌리는 틀)
-└── XP (개발을 잘하는 습관 모음)
-```
+![애자일 아래 스크럼, 칸반, XP](/assets/img/posts/what-is-agile/agile-family-light.svg){: .light w="1200" h="420" }
+![애자일 아래 스크럼, 칸반, XP](/assets/img/posts/what-is-agile/agile-family-dark.svg){: .dark w="1200" h="420" }
 
 ### 스크럼: 2주 단위로 끊어서 간다
 
@@ -72,6 +71,9 @@ tags: [agile, scrum, kanban, daily-scrum, retrospective]
 - 끝나면 결과물을 보여 주고(리뷰), 일하는 방식을 돌아봅니다(**회고**).
 - 그리고 다음 스프린트를 시작합니다.
 
+![스크럼 스프린트 순환](/assets/img/posts/what-is-agile/scrum-cycle-light.svg){: .light w="1200" h="640" }
+![스크럼 스프린트 순환](/assets/img/posts/what-is-agile/scrum-cycle-dark.svg){: .dark w="1200" h="640" }
+
 학교로 치면 **학기제**입니다. 학기마다 목표를 정하고, 중간 점검을 하고, 끝나면 성적표를 보고 다음 학기를 준비합니다.
 
 ### 칸반: 흐름을 눈으로 보며 간다
@@ -79,6 +81,9 @@ tags: [agile, scrum, kanban, daily-scrum, retrospective]
 - 정해진 기간이 없습니다. 일이 들어오는 대로 처리합니다.
 - 대신 보드에 "할 일 / 하는 중 / 끝" 칸을 나누고, 일이 어디쯤 있는지 눈으로 봅니다.
 - **하는 중인 일의 수를 제한**합니다. 여러 개를 동시에 붙잡으면 다 늦어지기 때문입니다.
+
+![할 일, 하는 중, 끝 칸이 있는 칸반 보드](/assets/img/posts/what-is-agile/kanban-board-light.svg){: .light w="1200" h="500" }
+![할 일, 하는 중, 끝 칸이 있는 칸반 보드](/assets/img/posts/what-is-agile/kanban-board-dark.svg){: .dark w="1200" h="500" }
 
 식당 주방의 **주문표 걸이**를 떠올리면 됩니다. 주문이 들어오면 걸고, 만들면 뺍니다. 걸이가 꽉 차면 새 주문을 더 받지 않고 밀린 것부터 처리합니다.
 

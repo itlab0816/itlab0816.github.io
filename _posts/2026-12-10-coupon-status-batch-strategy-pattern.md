@@ -40,6 +40,9 @@ mermaid: true
 | 다르다 | 상태 조회 API 호출(요청 형식, 성공 코드), 응답 필드 읽기, 로그·알람에 찍는 업체명 |
 | B사만 | 발급취소 분기. A사 응답에는 그 항목이 없다 |
 
+![업체마다 복제된 흐름과 공통 흐름 설계안](/assets/img/posts/coupon-status-batch-strategy-pattern/before-after-light.svg){: .light w="1200" h="760" }
+![업체마다 복제된 흐름과 공통 흐름 설계안](/assets/img/posts/coupon-status-batch-strategy-pattern/before-after-dark.svg){: .dark w="1200" h="760" }
+
 복제는 이미 작은 차이를 만들고 있었습니다.
 
 - 같은 판정인데 빈 값 검사에 쓰는 유틸이 서로 달랐습니다. 한쪽은 Spring의 `StringUtils.hasText`, 다른 쪽은 commons-lang의 `StringUtils.isNotEmpty`였습니다. 공백 문자열을 다르게 다룹니다.
