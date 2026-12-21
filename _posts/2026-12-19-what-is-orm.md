@@ -69,6 +69,9 @@ public class Member {
 
 JPA를 이해하는 핵심은 **영속성 컨텍스트**(persistence context)입니다. 엔티티를 담아 두는 작업 공간이고, 보통 트랜잭션 하나와 수명을 같이 합니다. ORM의 편리한 기능 대부분이 여기서 나옵니다.
 
+![영속성 컨텍스트의 1차 캐시와 쓰기 지연 SQL](/assets/img/posts/what-is-orm/persistence-context-light.svg){: .light w="1200" h="560" }
+![영속성 컨텍스트의 1차 캐시와 쓰기 지연 SQL](/assets/img/posts/what-is-orm/persistence-context-dark.svg){: .dark w="1200" h="560" }
+
 ### 1차 캐시와 같음 보장
 
 한 영속성 컨텍스트 안에서 같은 키로 두 번 조회하면, 두 번째는 데이터베이스에 가지 않고 담아 둔 객체를 돌려줍니다.
@@ -107,6 +110,9 @@ public void rename(Long id, String name) {
 | 영속 (managed) | 영속성 컨텍스트가 관리 중 | 됨 |
 | 준영속 (detached) | 관리받다가 떨어져 나옴. 컨텍스트가 닫혔거나 분리됨 | 안 됨 |
 | 삭제 (removed) | 삭제 예약됨. 플러시 때 DELETE | - |
+
+![엔티티 상태 전이](/assets/img/posts/what-is-orm/entity-states-light.svg){: .light w="1200" h="520" }
+![엔티티 상태 전이](/assets/img/posts/what-is-orm/entity-states-dark.svg){: .dark w="1200" h="520" }
 
 "값을 바꿨는데 저장이 안 된다"는 문제는 대개 준영속 객체를 고친 경우입니다. 트랜잭션이 끝난 뒤 받은 객체는 더 이상 관리 대상이 아닙니다.
 
@@ -168,6 +174,9 @@ for (Member m : members) {
 - **페치 조인**: `select m from Member m join fetch m.team` — 한 쿼리로 함께 가져옵니다.
 - **`@EntityGraph`**: 애노테이션으로 함께 가져올 연관을 지정합니다.
 - **배치 크기**: `hibernate.default_batch_fetch_size`를 두면 N번 대신 `IN (...)`으로 묶어 몇 번에 가져옵니다.
+
+![N+1, 페치 조인, 배치 크기의 쿼리 수 비교](/assets/img/posts/what-is-orm/n-plus-one-light.svg){: .light w="1200" h="600" }
+![N+1, 페치 조인, 배치 크기의 쿼리 수 비교](/assets/img/posts/what-is-orm/n-plus-one-dark.svg){: .dark w="1200" h="600" }
 
 ### 컬렉션 페치 조인과 페이징
 
