@@ -70,4 +70,32 @@ logs=run(datetime(2026,12,14,23,0,tzinfo=K)); ok((root/"q/til/root.md").exists()
 (root/"q/til/mysql").mkdir(parents=True,exist_ok=True); (root/"q/til/mysql/a.md").write_text("# changed")
 run(datetime(2026,12,15,21,0,tzinfo=K))
 ok((root/"til/mysql/a.md").read_text()=="# a","TIL 기존 파일 보존"); ok((root/"q/til/mysql/a.md").exists(),"TIL 중복 보류")
+# scheduled: 날짜 폴더
+S=root/"q/scheduled"
+for day,slug in (("2026-12-16","past"),("2026-12-17","today"),("2026-12-18","future")):
+    (S/day/"blog").mkdir(parents=True,exist_ok=True); (S/day/"blog"/f"{slug}.md").write_text(f"---\ntitle: {slug}\n---\n")
+(S/"2026-12-17/til/jpa").mkdir(parents=True); (S/"2026-12-17/til/jpa/t.md").write_text("# t")
+(S/"2026-12-17/blog/assets/img").mkdir(parents=True); (S/"2026-12-17/blog/assets/img/f.svg").write_text("<svg/>")
+(S/"notadate/blog").mkdir(parents=True); (S/"notadate/blog/x.md").write_text("---\ntitle: x\n---\n")
+# 차단 시간엔 꺼내지도 않는다
+run(datetime(2026,12,17,10,0,tzinfo=K))
+ok((S/"2026-12-17/blog/today.md").exists() and not (root/"q/blog/today.md").exists(),"차단 시 예약 유지")
+logs=run(datetime(2026,12,17,21,0,tzinfo=K))
+rb=remote_files("blog")
+ok("_posts/2026-12-17-today.md" in rb,"오늘 예약 발행"); ok("_posts/2026-12-17-past.md" in rb,"지난 예약 발행")
+ok("_posts/2026-12-17-future.md" not in rb and (S/"2026-12-18/blog/future.md").exists(),"내일 예약은 유지")
+ok("jpa/t.md" in remote_files("til"),"예약 TIL 발행"); ok("assets/img/f.svg" in rb,"예약 그림 발행")
+ok(not (S/"2026-12-17").exists() and not (S/"2026-12-16").exists(),"꺼낸 날짜 폴더 정리")
+ok((S/"notadate/blog/x.md").exists() and not (root/"q/blog/x.md").exists(),"날짜 아닌 폴더 유지")
+ok(any("notadate" in l for l in logs),"날짜 아닌 폴더 기록")
+# 같은 자리 대기 중이면 덮어쓰지 않음
+(root/"q/blog/future.md").write_text("---\ntitle: waiting\n---\n")
+logs=run(datetime(2026,12,19,12,0,tzinfo=K))
+ok("title: waiting" in (root/"blog/_posts/2026-12-19-future.md").read_text(),"대기 중 파일 우선")
+ok((S/"2026-12-18/blog/future.md").exists(),"충돌한 예약 파일 유지"); ok(any("대기 중인 파일" in l for l in logs),"충돌 기록")
+# 날짜 판단은 KST 기준: UTC 12-19 16:00 = KST 12-20 01:00
+from datetime import timezone as _tz
+(S/"2026-12-20/blog").mkdir(parents=True); (S/"2026-12-20/blog/utc.md").write_text("---\ntitle: u\n---\n")
+run(datetime(2026,12,19,16,0,tzinfo=_tz.utc))
+ok("_posts/2026-12-20-utc.md" in remote_files("blog"),"KST 날짜로 예약 판단")
 print("FAILS:",fails) if fails else print("ALL OK")
